@@ -33,7 +33,7 @@ Stats, streaks and in-progress games are saved in the browser's localStorage.
 ## Sharing with friends
 
 The `Publish to GitHub Pages` workflow (`.github/workflows/pages.yml`)
-puts the game at https://michaelgingrave-spec.github.io/fivefold/ whenever `main`
+puts the game at https://michaelgingrave-spec.github.io/Fivefold/ whenever `main`
 changes. One-time setup: repo Settings → Pages → Source: **GitHub Actions**.
 
 After finishing, **Share result** opens the phone's share sheet (or copies on a computer):
@@ -43,7 +43,7 @@ Fivefold #3 · Wednesday (Medium)
 🟨🟨🟨⬜⬜⬜⬜
 ✅ Solved in 1:42 · no misses
 Can you beat my time?
-https://michaelgingrave-spec.github.io/fivefold/
+https://michaelgingrave-spec.github.io/Fivefold/
 ```
 
 If you host it elsewhere, change `GAME_URL` at the top of `app.js`.

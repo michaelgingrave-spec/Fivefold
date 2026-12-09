@@ -5,7 +5,7 @@
   const PREFIX = 'fivefold:game:';
   const FIRST = '2026-12-07';
   // The public address friends open. Change this if you host the game somewhere else.
-  const GAME_URL = 'https://michaelgingrave-spec.github.io/fivefold/';
+  const GAME_URL = 'https://michaelgingrave-spec.github.io/Fivefold/';
 
   // ---------- storage (may be missing in some browsers) ----------
   const store = {
