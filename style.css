@@ -27,8 +27,9 @@ body { background: var(--bg); color: var(--ink); font: 16px/1.5 "Archivo", syste
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
 
-.top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 6px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
+.top { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; padding: 6px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--line); }
 .top h1 { margin: 0; text-align: center; font-size: 32px; line-height: 1.05; font-weight: 900; font-stretch: 125%; letter-spacing: -.02em; }
+.icons { display: flex; justify-content: flex-end; gap: 4px; }
 .icon { width: 44px; height: 44px; border: 0; background: none; border-radius: 8px; display: grid; place-items: center; }
 .icon:hover { background: var(--key); }
 
@@ -89,10 +90,30 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 #shareText { width: 100%; margin-top: 12px; font: 16px/1.4 inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 
 .foot { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 14px 16px 28px; color: var(--soft); font-size: 14px; }
-.foot input { font: 16px inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); min-height: 40px; }
+.foot .link { margin: 0; color: var(--ink); font-weight: 600; }
 .foot a { color: var(--ink); }
 
 dialog { width: min(440px, calc(100% - 32px)); border: 0; border-radius: 16px; padding: 22px 22px 18px; background: var(--bg); color: var(--ink); box-shadow: 0 10px 40px rgb(0 0 0 / .3); }
+dialog.wide { width: min(560px, calc(100% - 24px)); padding-inline: 14px; }
+.more { display: block; margin: 14px auto 0; }
+.arc-head, .wk { display: grid; grid-template-columns: 3.6em repeat(7, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.arc-head { font-size: 13px; color: var(--soft); text-align: center; font-weight: 600; padding-bottom: 4px; }
+.arc-scroll { max-height: min(56vh, 520px); overflow-y: auto; }
+.wk { margin-bottom: 4px; }
+.wk > span { font-size: 13px; color: var(--soft); white-space: nowrap; }
+.day { min-height: 52px; border: 0; border-radius: 8px; background: var(--key); display: grid; place-items: center; align-content: center; line-height: 1.15; padding: 4px 2px; }
+.day b { font-size: 17px; }
+.day small { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day.won { background: var(--win); color: #fff; }
+.day.lost { background: var(--line); color: var(--soft); }
+.day.playing { box-shadow: inset 0 0 0 3px var(--tile-edge); }
+.day.cur { outline: 3px solid var(--ink); outline-offset: -3px; }
+.day:disabled { background: none; color: var(--line); cursor: default; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--soft); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--key); }
+.sw.won { background: var(--win); }
+.sw.lost { background: var(--line); }
+.sw.playing { box-shadow: inset 0 0 0 2px var(--tile-edge); }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 dialog h2 { margin: 0 0 10px; font-size: 26px; font-stretch: 112%; }
 dialog h3 { margin: 18px 0 8px; font-size: 17px; }

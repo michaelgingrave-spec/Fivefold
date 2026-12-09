@@ -68,6 +68,6 @@ test('solution counts step down through the week (about 55 on Monday to 1-6 on S
 test('weekday and puzzle number', () => {
   assert.strictEqual(F.weekdayIndex('2026-12-07'), 0);
   assert.strictEqual(F.weekdayIndex('2026-12-13'), 6);
-  assert.strictEqual(F.puzzleNumber('2026-12-07'), 1);
-  assert.strictEqual(F.puzzleNumber('2027-01-01'), 26);
+  assert.strictEqual(F.puzzleNumber('2026-10-05'), 1);
+  assert.strictEqual(F.puzzleNumber('2026-12-07'), 64);
 });

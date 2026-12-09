@@ -3,7 +3,7 @@
   const $ = (id) => document.getElementById(id);
   const SYM = F.SYM;
   const PREFIX = 'fivefold:game:';
-  const FIRST = '2026-12-07';
+  const FIRST = '2026-10-05'; // earliest puzzle in the archive (a Monday)
   // The public address friends open. Change this if you host the game somewhere else.
   const GAME_URL = 'https://michaelgingrave-spec.github.io/Fivefold/';
 
@@ -49,7 +49,6 @@
       date: dateKey, status: 'idle', tokens: [], wrong: 0, startedAt: null, elapsed: 0,
       daily: dateKey === today, weekday: puzzle.weekday,
     };
-    $('pastDate').max = today; $('pastDate').min = FIRST; $('pastDate').value = dateKey === today ? '' : dateKey;
     $('todayLink').hidden = dateKey === today;
     render();
   }
@@ -126,6 +125,7 @@
       ? (st.wrong ? st.wrong + ' wrong ' + (st.wrong === 1 ? 'check' : 'checks') + ' · ' : '') + puzzle.solutions + ' different ' + (puzzle.solutions === 1 ? 'solution exists' : 'solutions exist')
       : puzzle.solution + ' = ' + puzzle.target;
     $('shareBtn').textContent = canShare() ? 'Share result' : 'Copy result';
+    document.querySelector('.next').hidden = dateKey !== today;
   }
   // Phones get the system share sheet (Messages, WhatsApp...); computers copy to the clipboard.
   const canShare = () => !!navigator.share && matchMedia('(pointer: coarse)').matches;
@@ -197,10 +197,43 @@
     if (exact && !longer) commitBuf(); else bufTimer = setTimeout(commitBuf, 700);
   }
 
+  // ---------- archive ----------
+  const dayMsOf = (k) => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const keyOfMs = (ms) => new Date(ms).toISOString().slice(0, 10); // UTC midnight, so the date is exact
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function showArchive() {
+    const t = dayMsOf(today);
+    const monday = t - F.weekdayIndex(today) * 864e5;
+    let rows = '', solved = 0, total = 0;
+    for (let w = monday; w >= dayMsOf(FIRST); w -= 7 * 864e5) {
+      const wd = new Date(w);
+      rows += '<div class="wk"><span>' + MON[wd.getUTCMonth()] + ' ' + wd.getUTCDate() + '</span>';
+      for (let i = 0; i < 7; i++) {
+        const ms = w + i * 864e5, k = keyOfMs(ms), d = new Date(ms).getUTCDate();
+        if (ms > t) { rows += '<button class="day" disabled aria-hidden="true"><b>' + d + '</b></button>'; continue; }
+        total++;
+        const r = store.get(PREFIX + k);
+        const s = r && r.target ? r.status : 'idle';
+        if (s === 'won') solved++;
+        const label = F.DAYS[i].day + ' ' + MON[new Date(ms).getUTCMonth()] + ' ' + d + ', ' + F.DAYS[i].label +
+          (s === 'won' ? ', solved in ' + fmt(r.elapsed) : s === 'lost' ? ', gave up' : s === 'playing' ? ', started' : '');
+        rows += '<button class="day ' + s + (k === dateKey ? ' cur' : '') + '" data-d="' + k + '" aria-label="' + label + '"><b>' + d + '</b>' +
+          (s === 'won' ? '<small>' + fmt(r.elapsed) + '</small>' : k === today ? '<small>Today</small>' : '') + '</button>';
+      }
+      rows += '</div>';
+    }
+    $('weeks').innerHTML = rows;
+    $('archiveSum').textContent = 'Every day since ' + MON[new Date(dayMsOf(FIRST)).getUTCMonth()] + ' ' + new Date(dayMsOf(FIRST)).getUTCDate() +
+      '. You\'ve solved ' + solved + ' of ' + total + '. Each column is one difficulty, from Monday (easiest) to Sunday (hardest). Past puzzles don\'t affect your streak.';
+    $('archive').showModal();
+  }
+
   // ---------- stats ----------
   function stats() {
-    const recs = store.all().filter((r) => r.daily && (r.status === 'won' || r.status === 'lost'));
+    const valid = store.all().filter((r) => r.target && (r.status === 'won' || r.status === 'lost'));
+    const recs = valid.filter((r) => r.daily);
     const won = recs.filter((r) => r.status === 'won');
+    const allWon = valid.filter((r) => r.status === 'won');
     const wonDays = new Set(won.map((r) => r.date));
     const dayMs = (k) => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d); };
     const keyOf = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -210,7 +243,7 @@
     let best = 0, run = 0, prev = null;
     for (const k of [...wonDays].sort()) { run = prev && dayMs(k) - dayMs(prev) === 864e5 ? run + 1 : 1; best = Math.max(best, run); prev = k; }
     const byDay = Array.from({ length: 7 }, (_, w) => {
-      const t = won.filter((r) => r.weekday === w).map((r) => r.elapsed);
+      const t = allWon.filter((r) => r.weekday === w).map((r) => r.elapsed);
       return t.length ? Math.min(...t) : null;
     });
     return { played: recs.length, pct: recs.length ? Math.round(100 * won.length / recs.length) : 0, cur, best, byDay };
@@ -267,7 +300,17 @@
     try { await navigator.clipboard.writeText(text); $('shareBtn').textContent = 'Copied, paste it to a friend'; }
     catch (err) { const t = $('shareText'); t.hidden = false; t.value = text; t.select(); $('shareBtn').textContent = 'Select and copy below'; }
   });
-  $('pastDate').addEventListener('change', (e) => { if (e.target.value) location.hash = e.target.value; });
+  $('archiveBtn').addEventListener('click', showArchive);
+  $('footArchive').addEventListener('click', showArchive);
+  $('moreBtn').addEventListener('click', showArchive);
+  $('weeks').addEventListener('click', (e) => {
+    const b = e.target.closest('.day');
+    if (!b || b.disabled) return;
+    $('archive').close();
+    if (b.dataset.d === today) { history.replaceState(null, '', location.pathname); say(''); load(); }
+    else location.hash = b.dataset.d;
+    scrollTo(0, 0);
+  });
   $('todayLink').addEventListener('click', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname); load(); });
   window.addEventListener('hashchange', () => { say(''); load(); });
 

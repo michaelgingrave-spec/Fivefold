@@ -26,7 +26,9 @@ that need the day's operations and whose solution count falls in the day's windo
 ## Run it
 
 It's a static page with no build step: open `index.html` in a browser, or serve the folder
-(`python3 -m http.server`). Add `#2026-12-07` to the URL to play a past day.
+(`python3 -m http.server`). Every puzzle back to Monday 5 October 2026 (puzzle #1) can be played from the **Past puzzles**
+calendar (the calendar icon), laid out by week so each column is one difficulty. You can also link
+straight to a day with `#2026-11-29`. Past puzzles count toward best times but not streaks.
 
 Stats, streaks and in-progress games are saved in the browser's localStorage.
 

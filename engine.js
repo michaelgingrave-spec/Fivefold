@@ -132,7 +132,7 @@
     { day: 'Sunday',    label: 'Fiendish', min: 2, max: 19, range: [100, 500], need: '+-*/', avoid: '+-*', sols: [1, 6] },
   ];
 
-  const EPOCH = Date.UTC(2026, 11, 7); // Monday 7 December 2026 is puzzle #1
+  const EPOCH = Date.UTC(2026, 9, 5); // Monday 5 October 2026 is puzzle #1
 
   function parseKey(dateKey) {
     const [y, m, d] = dateKey.split('-').map(Number);

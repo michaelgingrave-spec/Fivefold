@@ -16,9 +16,14 @@
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></svg>
   </button>
   <h1>Fivefold</h1>
-  <button class="icon" id="statsBtn" aria-label="Statistics">
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-  </button>
+  <div class="icons">
+    <button class="icon" id="archiveBtn" aria-label="Past puzzles">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 14h2M11 14h2M14.5 14h2M7.5 17h2M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon" id="statsBtn" aria-label="Statistics">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </button>
+  </div>
 </header>
 
 <main class="board">
@@ -74,15 +79,24 @@
       <button class="big" id="shareBtn">Share result</button>
       <div class="next"><div class="cap">Next puzzle in</div><div id="countdown">00:00:00</div></div>
     </div>
+    <button class="big ghost more" id="moreBtn">Play another day</button>
     <textarea id="shareText" readonly hidden rows="4"></textarea>
   </section>
 </main>
 
 <footer class="foot">
-  <label for="pastDate">Play an earlier day</label>
-  <input type="date" id="pastDate">
-  <a href="#" id="todayLink" hidden>Back to today</a>
+  <button class="link" id="footArchive">Play past puzzles</button>
+  <a href="#" id="todayLink" hidden>Back to today's puzzle</a>
 </footer>
+
+<dialog id="archive" class="wide">
+  <button class="close" data-close aria-label="Close">×</button>
+  <h2>Past puzzles</h2>
+  <p class="small" id="archiveSum"></p>
+  <div class="arc-head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="arc-scroll"><div id="weeks"></div></div>
+  <div class="legend"><span><i class="sw won"></i>Solved</span><span><i class="sw lost"></i>Gave up</span><span><i class="sw playing"></i>Started</span></div>
+</dialog>
 
 <dialog id="help">
   <button class="close" data-close aria-label="Close">×</button>
